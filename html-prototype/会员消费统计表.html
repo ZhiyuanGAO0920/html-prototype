@@ -1,0 +1,479 @@
+```html
+
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧美业一卡通 - 会员消费排行榜</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const MemberRow = ({ member, index }) => (
+            <tr className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.memberId}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.name}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.gender}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.cardType}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.cardNumber}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.phone}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.totalVisits}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.totalAmount}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.cash}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.bankPayment}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.storeValue}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.managerSign}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.signBalance}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.voucher}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.eWallet}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.pointsPayment}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.tripAccount}</td>
+                <td className="px-4 py-3 text-sm text-gray-900">{member.giftAccount}</td>
+            </tr>
+        );
+
+        const App = () => {
+            const [activeTab, setActiveTab] = useState('消费排行榜');
+
+            const memberData = [
+                {
+                    memberId: '221128001001',
+                    name: '应显瑾',
+                    gender: '男',
+                    cardType: '钻石卡',
+                    cardNumber: '221128001001',
+                    phone: '13641543224',
+                    totalVisits: '4',
+                    totalAmount: '20343',
+                    cash: '10087',
+                    bankPayment: '0',
+                    storeValue: '10256',
+                    managerSign: '0',
+                    signBalance: '0',
+                    voucher: '0',
+                    eWallet: '0',
+                    pointsPayment: '0',
+                    tripAccount: '0',
+                    giftAccount: '0'
+                },
+                {
+                    memberId: '1762184592121',
+                    name: '贺与航',
+                    gender: '男',
+                    cardType: '钻石卡',
+                    cardNumber: '1762184592121',
+                    phone: '17621845921',
+                    totalVisits: '33',
+                    totalAmount: '12661.4',
+                    cash: '1393.36',
+                    bankPayment: '0',
+                    storeValue: '8723.04',
+                    managerSign: '0',
+                    signBalance: '167',
+                    voucher: '180',
+                    eWallet: '0',
+                    pointsPayment: '0',
+                    tripAccount: '1199',
+                    giftAccount: '0'
+                },
+                {
+                    memberId: '15165515847',
+                    name: '吴杨杨',
+                    gender: '女',
+                    cardType: '',
+                    cardNumber: '15165515847',
+                    phone: '15165515847',
+                    totalVisits: '48',
+                    totalAmount: '9048.6',
+                    cash: '949',
+                    bankPayment: '100',
+                    storeValue: '2623.6',
+                    managerSign: '2000',
+                    signBalance: '598',
+                    voucher: '398',
+                    eWallet: '0',
+                    pointsPayment: '0',
+                    tripAccount: '780',
+                    giftAccount: '0'
+                },
+                {
+                    memberId: '111',
+                    name: '1',
+                    gender: '女',
+                    cardType: '111',
+                    cardNumber: '111',
+                    phone: '1',
+                    totalVisits: '4',
+                    totalAmount: '1727',
+                    cash: '698',
+                    bankPayment: '0',
+                    storeValue: '30',
+                    managerSign: '0',
+                    signBalance: '0',
+                    voucher: '0',
+                    eWallet: '0',
+                    pointsPayment: '0',
+                    tripAccount: '0',
+                    giftAccount: '0'
+                },
+                {
+                    memberId: '110120',
+                    name: '袁',
+                    gender: '男',
+                    cardType: '钻石卡',
+                    cardNumber: '110120',
+                    phone: '17521702217',
+                    totalVisits: '2',
+                    totalAmount: '1030.6',
+                    cash: '899',
+                    bankPayment: '0',
+                    storeValue: '131.6',
+                    managerSign: '0',
+                    signBalance: '0',
+                    voucher: '0',
+                    eWallet: '0',
+                    pointsPayment: '0',
+                    tripAccount: '0',
+                    giftAccount: '0'
+                },
+                {
+                    memberId: '240704001001',
+                    name: '18709854723',
+                    gender: '女',
+                    cardType: '五折卡',
+                    cardNumber: '240704001001',
+                    phone: '18709854723',
+                    totalVisits: '2',
+                    totalAmount: '1000',
+                    cash: '1000',
+                    bankPayment: '0',
+                    storeValue: '0',
+                    managerSign: '0',
+                    signBalance: '0',
+                    voucher: '0',
+                    eWallet: '0',
+                    pointsPayment: '0',
+                    tripAccount: '0',
+                    giftAccount: '0'
+                },
+                {
+                    memberId: '210302001001',
+                    name: '科比',
+                    gender: '女',
+                    cardType: '钻石',
+                    cardNumber: '210302001001',
+                    phone: '18851308266',
+                    totalVisits: '11',
+                    totalAmount: '751.2',
+                    cash: '0',
+                    bankPayment: '0',
+                    storeValue: '751.2',
+                    managerSign: '0',
+                    signBalance: '0',
+                    voucher: '0',
+                    eWallet: '0',
+                    pointsPayment: '0',
+                    tripAccount: '0',
+                    giftAccount: '0'
+                },
+                {
+                    memberId: '17551120320',
+                    name: '幼稚园张三',
+                    gender: '女',
+                    cardType: '八五折',
+                    cardNumber: '17551120320',
+                    phone: '17551120320',
+                    totalVisits: '1',
+                    totalAmount: '594.15',
+                    cash: '0',
+                    bankPayment: '0',
+                    storeValue: '594.15',
+                    managerSign: '0',
+                    signBalance: '0',
+                    voucher: '0',
+                    eWallet: '0',
+                    pointsPayment: '0',
+                    tripAccount: '0',
+                    giftAccount: '0'
+                },
+                {
+                    memberId: '21123',
+                    name: '张三',
+                    gender: '女',
+                    cardType: 'TC1卡',
+                    cardNumber: '21123',
+                    phone: '123213213',
+                    totalVisits: '2',
+                    totalAmount: '300',
+                    cash: '0',
+                    bankPayment: '0',
+                    storeValue: '300',
+                    managerSign: '0',
+                    signBalance: '0',
+                    voucher: '0',
+                    eWallet: '0',
+                    pointsPayment: '0',
+                    tripAccount: '0',
+                    giftAccount: '0'
+                }
+            ];
+
+            const menuItems = [
+                { icon: 'fas fa-heart', text: '我的最爱' },
+                { icon: 'fas fa-cog', text: '设置中心' },
+                { icon: 'fas fa-yen-sign', text: '账务中心' },
+                { icon: 'fas fa-users', text: '人事中心' },
+                { icon: 'fas fa-chart-bar', text: '稽核中心' },
+                { icon: 'fas fa-store', text: '现场管理' },
+                { icon: 'fas fa-tag', text: '营销中心' },
+                { icon: 'fas fa-box', text: '库存中心' },
+                { icon: 'fas fa-user-cog', text: '客户服务' },
+                { icon: 'fas fa-crown', text: '会员中心' },
+                { icon: 'fas fa-chart-line', text: '盘点中心' },
+                { icon: 'fas fa-link', text: '连锁中心' },
+                { icon: 'fas fa-desktop', text: '总控中心' },
+                { icon: 'fas fa-shopping-cart', text: '采购中心' },
+                { icon: 'fas fa-lightbulb', text: '智慧薪酬' }
+            ];
+
+            return (
+                <div className="flex h-screen bg-gray-100">
+                    {/* Left Sidebar */}
+                    <div className="w-48 bg-blue-500 text-white flex flex-col">
+                        <div className="p-4 border-b border-blue-400">
+                            <div className="flex items-center">
+                                <i className="fas fa-credit-card text-xl mr-2"></i>
+                                <span className="text-lg font-semibold">智慧美业一卡通</span>
+                            </div>
+                        </div>
+                        
+                        <nav className="flex-1 p-4">
+                            <div className="mb-4">
+                                <div className="flex items-center bg-blue-600 rounded px-3 py-2 mb-2">
+                                    <i className="fas fa-bars mr-3"></i>
+                                    <span className="text-sm">搜索菜单</span>
+                                    <i className="fas fa-search ml-auto"></i>
+                                </div>
+                            </div>
+                            
+                            <ul className="space-y-1">
+                                {menuItems.map((item, index) => (
+                                    <li key={index}>
+                                        <a href="#" className="flex items-center px-3 py-2 text-sm hover:bg-blue-600 rounded">
+                                            <i className={`${item.icon} mr-3 w-4`}></i>
+                                            <span>{item.text}</span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    </div>
+
+                    {/* Main Content */}
+                    <div className="flex-1 flex flex-col">
+                        {/* Top Header */}
+                        <header className="bg-white border-b border-gray-200 px-6 py-3">
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-6">
+                                    <div className="flex items-center">
+                                        <span className="text-gray-600">JSZCZX</span>
+                                        <div className="ml-4 flex items-center">
+                                            <span className="text-gray-600">001 JSZCZX</span>
+                                            <div className="ml-4 relative">
+                                                <i className="fas fa-bell text-gray-400"></i>
+                                                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">12</span>
+                                            </div>
+                                        </div>
+                                        <div className="ml-4 flex items-center">
+                                            <i className="fas fa-clock text-gray-400 mr-2"></i>
+                                            <span className="text-gray-600">有0条未处理的预约</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="flex items-center space-x-4">
+                                    <i className="fas fa-question-circle text-gray-400"></i>
+                                    <i className="fas fa-shield-alt text-blue-500"></i>
+                                    <div className="flex items-center">
+                                        <i className="fas fa-user-circle text-yellow-500 text-xl mr-2"></i>
+                                        <span className="text-gray-700">admin</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </header>
+
+                        {/* Content Area */}
+                        <div className="flex-1 p-6">
+                            {/* Tabs */}
+                            <div className="flex mb-6">
+                                <div className="flex bg-gray-200 rounded-lg">
+                                    <button 
+                                        className={`px-4 py-2 text-sm rounded-lg ${activeTab === '消费排行榜' ? 'bg-blue-500 text-white' : 'text-gray-600'}`}
+                                        onClick={() => setActiveTab('消费排行榜')}
+                                    >
+                                        会员消费排行榜
+                                    </button>
+                                    <button 
+                                        className={`px-4 py-2 text-sm rounded-lg ${activeTab === '未签名统计表' ? 'bg-blue-500 text-white' : 'text-gray-600'}`}
+                                        onClick={() => setActiveTab('未签名统计表')}
+                                    >
+                                        会员未签名统计表
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Search Section */}
+                            <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className="flex items-center">
+                                        <i className="fas fa-search mr-2"></i>
+                                        <span className="text-gray-700 font-medium">查询条件</span>
+                                        <i className="fas fa-graduation-cap ml-2 text-gray-400"></i>
+                                    </div>
+                                    <h2 className="text-lg font-semibold text-gray-800">会员消费排行榜</h2>
+                                    <div className="flex space-x-2">
+                                        <button className="bg-blue-500 text-white px-4 py-2 rounded text-sm hover:bg-blue-600">
+                                            查询
+                                        </button>
+                                        <button className="bg-blue-500 text-white px-4 py-2 rounded text-sm hover:bg-blue-600">
+                                            导出Excel
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-4 gap-4 mb-4">
+                                    <div>
+                                        <label className="block text-sm text-gray-600 mb-1">查询门店:</label>
+                                        <select className="w-full border border-gray-300 rounded px-3 py-2 text-sm">
+                                            <option>001 - JSZCZX</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm text-gray-600 mb-1">日期范围:</label>
+                                        <div className="flex items-center space-x-2">
+                                            <input type="text" value="2021-01-01" className="border border-gray-300 rounded px-3 py-2 text-sm w-full" />
+                                            <i className="fas fa-calendar text-gray-400"></i>
+                                            <span className="text-gray-500">~</span>
+                                            <input type="text" value="2026-05-26" className="border border-gray-300 rounded px-3 py-2 text-sm w-full" />
+                                            <i className="fas fa-calendar text-gray-400"></i>
+                                        </div>
+                                    </div>
+                                    <div className="flex space-x-2">
+                                        <button className="px-3 py-2 text-sm border border-gray-300 rounded hover:bg-gray-50">昨日</button>
+                                        <button className="px-3 py-2 text-sm bg-blue-500 text-white rounded">今日</button>
+                                        <button className="px-3 py-2 text-sm border border-gray-300 rounded hover:bg-gray-50">上月</button>
+                                        <button className="px-3 py-2 text-sm border border-gray-300 rounded hover:bg-gray-50">本月</button>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-3 gap-4 mb-4">
+                                    <div>
+                                        <label className="block text-sm text-gray-600 mb-1">负责员工:</label>
+                                        <select className="w-full border border-gray-300 rounded px-3 py-2 text-sm">
+                                            <option>* - 全部</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm text-gray-600 mb-1">会员编号:</label>
+                                        <div className="flex items-center space-x-2">
+                                            <input type="text" className="border border-gray-300 rounded px-3 py-2 text-sm w-full" placeholder="*" />
+                                            <i className="fas fa-ellipsis-h text-gray-400"></i>
+                                            <span className="text-gray-500">~</span>
+                                            <input type="text" className="border border-gray-300 rounded px-3 py-2 text-sm w-full" placeholder="*" />
+                                            <i className="fas fa-ellipsis-h text-gray-400"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <label className="block text-sm text-gray-600 mb-1">金额范围:</label>
+                                        <div className="flex items-center space-x-2">
+                                            <input type="text" value="默认>=0" className="border border-gray-300 rounded px-3 py-2 text-sm w-full" />
+                                            <span className="text-gray-500">~</span>
+                                            <input type="text" placeholder="金额" className="border border-gray-300 rounded px-3 py-2 text-sm w-full" />
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm text-gray-600 mb-1">次数范围:</label>
+                                        <div className="flex items-center space-x-2">
+                                            <input type="text" value="默认>=0" className="border border-gray-300 rounded px-3 py-2 text-sm w-full" />
+                                            <span className="text-gray-500">~</span>
+                                            <input type="text" placeholder="次数" className="border border-gray-300 rounded px-3 py-2 text-sm w-full" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center">
+                                        <input type="checkbox" className="mr-2" />
+                                        <span className="text-sm text-gray-600">合并相同手机号的会员</span>
+                                    </div>
+                                    <button className="bg-blue-500 text-white px-4 py-2 rounded text-sm hover:bg-blue-600">
+                                        为查询结果中的会员重设标签
+                                    </button>
+                                </div>
+
+                                <div className="mt-4">
+                                    <button className="bg-blue-500 text-white px-4 py-2 rounded text-sm hover:bg-blue-600">
+                                        +添加自定义列
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Data Table */}
+                            <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+                                <table className="w-full">
+                                    <thead className="bg-blue-500 text-white">
+                                        <tr>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">会员编号</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">姓名</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">性别</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">卡类别</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">卡号</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">手机</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">总次数</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">消费总额</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">现金</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">银行卡支付</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">储值账户</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">经理签单</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">签单挂账</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">抵用券</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">电子钱包</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">积分支付</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">行程账户</th>
+                                            <th className="px-4 py-3 text-left text-sm font-medium">赠送账户1111</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {memberData.map((member, index) => (
+                                            <MemberRow key={index} member={member} index={index} />
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
+
+```
